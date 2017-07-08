@@ -6,4 +6,4 @@
 
 `./install/doinst.sh`
 
-The setup script will walk you through `deploy`'s global configuration options.
+The setup script will walk you through `deploy`'s global configuration options. If you're doing a system-wide install, the main script will be installed to `/usr/local/bin/deploy` and libraries, templates, and configuration files will be placed in `/etc/deploy`. 
