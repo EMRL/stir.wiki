@@ -1,6 +1,6 @@
-`deploy` is designed to speed up and automate project deployment. Its main focus is Wordpress websites, but it can be used with any code repository.
+`stir` is designed to speed up and automate project deployment. Its main focus is Wordpress websites, but it can be used with any code repository.
 
-Here's a few things that `deploy` can help you do:
+Here's a few things that `stir` can help you do:
 
 1) Unattended scheduled updates and deployment of Wordpress core and plugins
 2) Keep clients up to date with a weekly digest of their code updates
