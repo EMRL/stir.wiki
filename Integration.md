@@ -38,6 +38,13 @@ Google Analytics lets you measure advertising ROI as well as track your web site
 6. Edit your project's `.stir.sh` and assign the correct value for `PROFILEID`
 7. Run `stir --test-analytics [project]` to check your configuration and diagnose any issues
 
+## Webhooks
+If Stir doesn't talk natively to a platform you need, you may be able to use a Webhook.
+
+1. Configure end points in the platform you want to receive the webhook payload
+2. In your project's `.stir.sh` set `POSTURL` to the endpoint url
+3. Test by running `stir --test-webhook [project]`
+
 ## Invoice Ninja
 [Invoice Ninja](https://www.invoiceninja.org/) is the #1 open-source platform to create & email invoices, track payments and expenses, and time billable tasks & projects for clients. Stir can create and send new invoices manually or on a schedule.
 
