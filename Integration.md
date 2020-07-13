@@ -45,6 +45,8 @@ If Stir doesn't talk natively to a platform you need, you may be able to use a W
 2. In your project's `.stir.sh` set `POSTURL` to the endpoint url
 3. Test by running `stir --test-webhook [project]`
 
+> Note: Use a site like [this one](https://webhook.site/) to test your configuration.
+
 ## Invoice Ninja
 [Invoice Ninja](https://www.invoiceninja.org/) is the #1 open-source platform to create & email invoices, track payments and expenses, and time billable tasks & projects for clients. Stir can create and send new invoices manually or on a schedule.
 
