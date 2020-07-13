@@ -1,13 +1,13 @@
 ## Email
 Stir can integrate with any platform that can be emailed at unique addresses to execute tasks or receive data. The most common use for this integration would be post emails to a task manager to create work logs.
  
-Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with `####` being a unique ID for your particular project.
+Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with `####` being a unique ID for your particular project. Generally this number is a project or task number within your project management platform.
 
 1. Edit `global.conf` (normally found in `/etc/stir/`) and set the correct values for `POSTEMAILHEAD` and `POSTEMAILTAIL`
 2. Edit your project's `.stir.sh` file and set the values for `TASK`, `TASKUSER`, and `ADDTIME` (optional)
 3. Test your configuration with `stir --test-email [project]` at the shell prompt
 
-> Note: You will need to be running `stir` in an environment that has a bare minimum install of `sendmail` or `postfix`
+> Note: you can send email by running a local server, or by using an SMTP mail server. Set `USE_SMTP=TRUE` in `/etc/stir/global.conf` and make sure you have [`ssmtp`](https://wiki.archlinux.org/index.php/SSMTP)properly configured.
 
 ## Slack
 [Slack](https://slack.com) is an open, collaborative environment for team communication. Stir can post error and success notifications to any user or channel that you wish.
