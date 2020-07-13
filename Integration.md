@@ -15,7 +15,7 @@ Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with
 1. Go to [this link](https://api.slack.com/messaging/webhooks) and follow the instructions to create webhook endpoints
 2. Edit the Slack section in `global.conf` and set values for `POSTTOSLACK`, `SLACKURL`, and `SLACKERROR` as needed; `SLACKURL` will be the URL that you created in step 1
 3. Variables can be set in your project's `.stir.sh` as well, and will override the global settings (for that project)
-4. Run `stir --test-invoice [project]` to test
+4. Run `stir --test-slack [project]` to test
 
 ## PHP Server Monitor
 [PHP Server Monitor](http://www.phpservermonitor.org/) checks whether your websites and servers are up and running. It comes with a web based user interface where you can manage your services and websites, and you can manage users for each server with a mobile number and email address. 
