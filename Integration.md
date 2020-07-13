@@ -7,7 +7,7 @@ Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with
 2. Edit your project's `.stir.sh` file and set the values for `TASK`, `TASKUSER`, and `ADDTIME` (optional)
 3. Test your configuration with `stir --test-email [project]` at the shell prompt
 
-> Note: you can send email by running a local server, or by using an SMTP mail server. Set `USE_SMTP=TRUE` in `/etc/stir/global.conf` and make sure you have [`ssmtp`](https://wiki.archlinux.org/index.php/SSMTP)properly configured.
+> Note: you can send email by running a local server, or by using an SMTP mail server. Set `USE_SMTP=TRUE` in `/etc/stir/global.conf` and make sure you have [`ssmtp`](https://wiki.archlinux.org/index.php/SSMTP) properly configured.
 
 ## Slack
 [Slack](https://slack.com) is an open, collaborative environment for team communication. Stir can post error and success notifications to any user or channel that you wish.
