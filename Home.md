@@ -1,6 +1,6 @@
 ﻿![Stir](https://raw.githubusercontent.com/EMRL/stir/master/img/logo.png)
 
-`stir` is designed to speed up and automate project deployment. Its main focus is Wordpress websites, but it can be used with any code repository.
+`stir` is designed to speed up, integrate and automate project deployment. Its main focus is Wordpress websites, but it can be used with any code repository.
 
 Here's a few things that `stir` can help you do:
 
