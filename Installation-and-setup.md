@@ -10,4 +10,6 @@
 
 The setup script will walk you through `stir`'s global configuration options. 
 
+![Install](https://raw.githubusercontent.com/EMRL/stir/master/img/install.jpg)
+
 If you're doing a system-wide install, the main script will be installed to `/usr/local/bin/stir` and libraries, templates, and configuration files will be placed in `/etc/stir`. 
