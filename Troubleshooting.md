@@ -19,5 +19,5 @@ sudo apt --fix-broken install
 sudo apt full-upgrade
 ```
 
-#### Fix: Iissues with mysql root password
+#### Fix: Issues with mysql root password
 https://devanswers.co/how-to-reset-mysql-root-password-ubuntu/
