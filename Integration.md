@@ -54,7 +54,7 @@ If Stir doesn't talk natively to a platform you need, you may be able to use a W
 2. In `global.conf`, assign values for `IN_HOST`, `IN_TOKEN`, and `IN_OFFSET`
 3. Edit your project's `.stir.sh` and assign values for `IN_CLIENT_ID`, `IN_PRODUCT`, `IN_ITEM_COST`, `IN_ITEM_QTY`, `IN_NOTES`, and `IN_EMAIL` as needed
 
-> Note: If your first invoice number in your Invoice Ninja was not *1*, you will need to make sure and set `IN_OFFSET` to the the first invoice's number. This is to work around the fact that Invoice Ninja's API uses the internal invoice number as opposed to the front-facing number. 
+> Note: If your first invoice number in your Invoice Ninja was not *1*, you will need to make sure and set `IN_OFFSET` to the first invoice's number. This is to work around the fact that Invoice Ninja's API uses the internal invoice number as opposed to the front-facing number. 
 
 ## Bugsnag
 [Bugsnag](https://bugsnag.com/) monitors application stability so you can make data-driven decisions on whether you should be building new features, or fixing bugs.
