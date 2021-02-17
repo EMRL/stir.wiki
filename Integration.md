@@ -3,8 +3,8 @@ Stir can integrate with any platform that can be emailed at unique addresses to 
  
 Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with `####` being a unique ID for your particular project. Generally this number is a project or task number within your project management platform.
 
-1. Edit `global.conf` (normally found in `/etc/stir/`) and set the correct values for `POSTEMAILHEAD` and `POSTEMAILTAIL`
-2. Edit your project's `.stir.sh` file and set the values for `TASK`, `TASKUSER`, and `ADDTIME` (optional)
+1. Edit `global.conf` (normally found in `/etc/stir/`) and set the correct values for `POST_EMAIL_HEAD` and `POST_EMAIL_TAIL`
+2. Edit your project's `.stir.sh` file and set the values for `TASK`, `TASK_USER`, and `ADD_TIME` (optional)
 3. Test your configuration with `stir --test-email [project]` at the shell prompt
 
 > Note: you can send email by running a local server, or by using an SMTP mail server. Set `USE_SMTP=TRUE` in `/etc/stir/global.conf` and make sure you have [`ssmtp`](https://wiki.archlinux.org/index.php/SSMTP) properly configured.
@@ -13,7 +13,7 @@ Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with
 [Slack](https://slack.com) is an open, collaborative environment for team communication. Stir can post error and success notifications to any user or channel that you wish.
 
 1. Go to [this link](https://api.slack.com/messaging/webhooks) and follow the instructions to create webhook endpoints
-2. Edit the Slack section in `global.conf` and set values for `POSTTOSLACK`, `SLACKURL`, and `SLACKERROR` as needed; `SLACKURL` will be the URL that you created in step 1
+2. Edit the Slack section in `global.conf` and set values for `POST_TO_SLACK`, `SLACK_URL`, and `SLACK_ERROR` as needed; `SLACK_URL` will be the URL that you created in step 1
 3. Variables can be set in your project's `.stir.sh` as well, and will override the global settings (for that project)
 4. Run `stir --test-slack [project]` to test
 
@@ -21,7 +21,7 @@ Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with
 [PHP Server Monitor](http://www.phpservermonitor.org/) checks whether your websites and servers are up and running. It comes with a web based user interface where you can manage your services and websites, and you can manage users for each server with a mobile number and email address. 
 
 1. Create a server in your PHP Server Monitor dashboard, and give access to the user that Stir will spoof
-2. Set values for `MONITORURL`, `MONITORUSER`, `MONITORPASS`, and `SERVERID` in your project's `.stir.sh`
+2. Set values for `MONITOR_URL`, `MONITOR_USER`, `MONITOR_PASS`, and `SERVER_ID` in your project's `.stir.sh`
 3. Run `stir --test-monitor [project]` to check your configuration
 
 ## Google Analytics
@@ -33,9 +33,9 @@ Google Analytics lets you measure advertising ROI as well as track your web site
 2. Open the project, enable API and turn on Analytics API
 3. Create a new Client ID for an Installed Application
 4. Go to *APIs and auth > Credentials* and copy the values given for Client ID, Client Secret, and Redirect URIS
-5. In `global.conf`, assign the correct values to `CLIENTID`, `CLIENTSECRET`, `REDIRECTURI`, `AUTHORIZATIONCODE`, `ACCESSTOKEN`, and `REFRESHTOKEN`
+5. In `global.conf`, assign the correct values to `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URI`, `AUTHORIZATION_CODE`, `ACCESS_TOKEN`, and `REFRESH_TOKEN`
 5. Get your Profile ID for the Analytics profile you want to be able to access; when viewing an Analytics dashboard, it's the number in the URL after the letter *p*; for example, if the URL is `https://analytics.google.com/analytics/web/#/report-home/a140234144w201132878p195209070` the profile ID would be `195209070`
-6. Edit your project's `.stir.sh` and assign the correct value for `PROFILEID`
+6. Edit your project's `.stir.sh` and assign the correct value for `PROFILE_ID`
 7. Run `stir --test-analytics [project]` to check your configuration and diagnose any issues
 
 ## Webhooks
