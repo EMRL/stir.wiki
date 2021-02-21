@@ -10,5 +10,5 @@ Here's a few things that `stir` can help you do:
 4) Notify your team of deployments through Slack and/or emails
 5) Solve deployment issues with verbose logging features
 
-[**Get started with installation**](https://github.com/EMRL/deploy/wiki/Installation-and-setup)
+[**Get started with installation**](https://github.com/EMRL/deploy/wiki/Getting-started)
 
