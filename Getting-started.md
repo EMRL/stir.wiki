@@ -1,4 +1,4 @@
-## Get started
+## Installation
 
 **Step 1:** Clone or download the repo
 
