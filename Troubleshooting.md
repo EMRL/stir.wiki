@@ -10,7 +10,8 @@ Use our [WSL setup script](https://github.com/EMRL/wsl-setup) to get your minima
 - A bug with `sleep` causes some ugly timing issues [Ubuntu 20.04]
 - `mysql` install can be glitchy due to permissions [Ubuntu all versions]
 
-#### Fix: bug with `sleep` causes some ugly timing issues [Ubuntu 20.04]
+#### Fix: occasional bug with `sleep` causes some ugly timing issues [Ubuntu 20.04]
+If you see console output such as `sleep: cannot read realtime clock: Invalid argument` run the commands below to downgrade your libc6 package and fix the issue. 
 ```
 wget https://launchpad.net/~rafaeldtinoco/+archive/ubuntu/lp1871129/+files/libc6_2.31-0ubuntu8+lp1871129~1_amd64.deb
 sudo dpkg --install libc6_2.31-0ubuntu8+lp1871129~1_amd64.deb
