@@ -28,7 +28,7 @@ Allows sending email notifications through any SMTP server, as opposed to throug
 
 **Installation (Ubuntu 20.04)**
 ```
-sudo apt-get update -y; sudo apt-get install gnuplot -y
+sudo apt-get update -y; sudo apt-get install ssmtp -y
 ```
 
 ## wkhtmltopdf
