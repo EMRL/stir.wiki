@@ -1,5 +1,5 @@
 ## gitchart
-Enables commit history interactive svg charts to be included in statistic pages and emails. To be able to include PNG charts in email digests, make to also install the optional `gitchart` dependency `cairosvg`. Requires Python 3.7+
+Enables commit history interactive svg charts to be included in statistic pages and emails. To be able to include PNG charts in email digests, make sure to also install the optional `gitchart` dependency `cairosvg`. Requires Python 3.7+
 
 - https://github.com/flashcode/gitchart
 - https://cairosvg.org/
