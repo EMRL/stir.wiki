@@ -1,16 +1,26 @@
 ## gitchart
-Enables commit history interactive svg charts to be included in statistic pages and emails. To be able to include PNG charts in email digests, make sure to also install the optional `gitchart` dependency `cairosvg`. Requires Python 3.7+
+Generates SVG charts from Git commit history for use in statistics pages. PNG output for email digests requires the optional `cairosvg` dependency.
+
+Requires Python 3.10+ and is most easily installed using `uv`.
 
 - https://github.com/flashcode/gitchart
+- https://docs.astral.sh/uv/
 - https://cairosvg.org/
 
-**Installation (Ubuntu 20.04)**
+**Installation (Ubuntu)**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool update-shell
+source ~/.bashrc
+
+uv tool install gitchart
+uv tool inject gitchart cairosvg
 ```
-sudo apt-get update; sudo apt-get install python3-pip -y;
-sudo pip install pygal cairosvg sudo 
-git clone git@github.com:flashcode/gitchart.git;
-cd gitchart;
-sudo $ python setup.py install
+Confirm the executable is available:
+
+```
+which gitchart
+gitchart --help
 ```
 
 ## gnuplot
