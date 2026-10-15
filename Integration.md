@@ -27,16 +27,105 @@ Addresses can look like `####@yourdomain.com` or `head-####@yourdomain.com` with
 ## Google Analytics
 Google Analytics lets you measure advertising ROI as well as track your web sites and applications. Stir can make use this data when creating its statistic pages for your projects.
 
-> Note: This can be quite funky to set up the first time, [check this link](https://jacobsalmela.com/2014/08/18/oauth-2-0-google-analytics-desktop-using-geektool-bash-curl/) for a thorough tutorial on how to get your API credentials and authorization codes.
+### OAuth authentication and refresh tokens
 
-1. Create a new project in Google's [API console](https://code.google.com/apis/console)
-2. Open the project, enable API and turn on Analytics API
-3. Create a new Client ID for an Installed Application
-4. Go to *APIs and auth > Credentials* and copy the values given for Client ID, Client Secret, and Redirect URIS
-5. In `global.conf`, assign the correct values to `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URI`, `AUTHORIZATION_CODE`, `ACCESS_TOKEN`, and `REFRESH_TOKEN`
-5. Get your Profile ID for the Analytics profile you want to be able to access; when viewing an Analytics dashboard, it's the number in the URL after the letter *p*; for example, if the URL is `https://analytics.google.com/analytics/web/#/report-home/a140234144w201132878p195209070` the profile ID would be `195209070`
-6. Edit your project's `.stir.sh` and assign the correct value for `PROFILE_ID`
-7. Run `stir --test-analytics [project]` to check your configuration and diagnose any issues
+Stir uses Google OAuth 2.0 to authenticate with the Google Analytics Data API (GA4). Access tokens expire approximately every hour, but Stir automatically refreshes them using a long-lived refresh token.
+
+To avoid having to reauthorize Stir periodically, the Google OAuth application must be configured correctly.
+
+#### 1. Configure Google OAuth
+
+1. Open the [[Google Cloud Console](https://console.cloud.google.com/)](https://console.cloud.google.com/) and select your project.
+2. Navigate to **Google Auth Platform → Audience**.
+3. Set the user type to **External** if you are not using a Google Workspace organization.
+4. Make sure the publishing status is **In production**. Applications left in Testing issue refresh tokens that expire after seven days, unless only basic identity scopes are requested.
+5. Navigate to **Google Auth Platform → Clients** and create or select an OAuth 2.0 client with the application type **Web application**.
+6. Add the following Authorized redirect URI:
+
+   `https://developers.google.com/oauthplayground`
+
+7. Save your configuration and make note of the Client ID and Client Secret.
+
+Make sure the **Google Analytics Data API** is enabled for your Google Cloud project.
+
+**Note:** Google may indicate that your application requires verification. Verification is not necessarily required for limited personal use, although unverified applications may display warnings and have restrictions.
+
+#### 2. Generate a refresh token
+
+1. Open the [[Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/)](https://developers.google.com/oauthplayground/).
+2. Click the settings gear in the upper-right corner.
+3. Enable **Use your own OAuth credentials** and enter the Client ID and Client Secret from your Google Cloud project.
+4. Set **Access type** to `Offline` and **Prompt** to `Consent`, if these options are available.
+5. In Step 1, enter the following API scope:
+
+   `https://www.googleapis.com/auth/analytics.readonly`
+
+6. Click **Authorize APIs** and sign in with a Google account that has access to your GA4 properties.
+7. Approve the requested permissions.
+8. In Step 2, click **Exchange authorization code for tokens**.
+9. Copy the generated **Refresh token**.
+
+Be sure to use your own OAuth credentials rather than the Playground's default credentials.
+
+#### 3. Configure Stir
+
+Add the following variables to your Stir configuration, replacing the example values with your own credentials:
+
+```bash
+CLIENT_ID="your-client-id"
+CLIENT_SECRET="your-client-secret"
+REFRESH_TOKEN="your-refresh-token"
+PROFILE_ID="your-ga4-property-id"
+```
+
+`PROFILE_ID` should contain your numeric GA4 property ID, not your Measurement ID (which begins with `G-`).
+
+The OAuth credentials can be stored globally if shared across projects, while individual projects can define their own `PROFILE_ID`.
+
+Stir automatically requests new access tokens when needed. There is no need to manually update `ACCESS_TOKEN`.
+
+Keep OAuth credentials private and out of version control.
+
+#### 4. Test the connection
+
+Run the following command against a configured project:
+
+```bash
+stir --test-ga4
+```
+
+Stir will refresh the access token, retrieve seven days of GA4 data, and test the reporting functionality.
+
+#### Troubleshooting expired tokens
+
+If Google returns:
+
+```text
+Google OAuth error: invalid_grant
+Token has been expired or revoked.
+```
+
+The refresh token may have expired or been revoked.
+
+This can happen when:
+
+- The OAuth application was in Testing when the token was generated, causing it to expire after seven days
+- The user revoked the application's access
+- The refresh token has not been used for six months
+- Google invalidated the token for another security or account-related reason
+
+**To resolve the issue:**
+
+1. Confirm that the OAuth application's publishing status is **In production**.
+2. Repeat the authorization process in Step 2 to generate a new refresh token.
+3. Replace the existing `REFRESH_TOKEN` value in Stir's configuration.
+4. Run `stir --test-ga4` to verify the connection.
+
+Changing an application from Testing to In production does not restore an already expired refresh token. Generate a new token after changing the publishing status.
+
+Refresh tokens issued to production applications are not subject to the seven-day Testing expiration, but they can still be revoked or expire under certain conditions.
+
+For additional information, see [[Google's OAuth 2.0 documentation](https://developers.google.com/identity/protocols/oauth2#expiration)](https://developers.google.com/identity/protocols/oauth2#expiration).
 
 ## Webhooks
 If Stir doesn't talk natively to a platform you need, you may be able to use a Webhook.
