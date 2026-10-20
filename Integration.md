@@ -35,7 +35,7 @@ To avoid having to reauthorize Stir periodically, the Google OAuth application m
 
 #### 1. Configure Google OAuth
 
-1. Open the [[Google Cloud Console](https://console.cloud.google.com/)](https://console.cloud.google.com/) and select your project.
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) and select your project.
 2. Navigate to **Google Auth Platform → Audience**.
 3. Set the user type to **External** if you are not using a Google Workspace organization.
 4. Make sure the publishing status is **In production**. Applications left in Testing issue refresh tokens that expire after seven days, unless only basic identity scopes are requested.
@@ -52,7 +52,7 @@ Make sure the **Google Analytics Data API** is enabled for your Google Cloud pro
 
 #### 2. Generate a refresh token
 
-1. Open the [[Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/)](https://developers.google.com/oauthplayground/).
+1. Open the [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/).
 2. Click the settings gear in the upper-right corner.
 3. Enable **Use your own OAuth credentials** and enter the Client ID and Client Secret from your Google Cloud project.
 4. Set **Access type** to `Offline` and **Prompt** to `Consent`, if these options are available.
@@ -125,7 +125,7 @@ Changing an application from Testing to In production does not restore an alread
 
 Refresh tokens issued to production applications are not subject to the seven-day Testing expiration, but they can still be revoked or expire under certain conditions.
 
-For additional information, see [[Google's OAuth 2.0 documentation](https://developers.google.com/identity/protocols/oauth2#expiration)](https://developers.google.com/identity/protocols/oauth2#expiration).
+For additional information, see [Google's OAuth 2.0 documentation](https://developers.google.com/identity/protocols/oauth2#expiration).
 
 ## Webhooks
 If Stir doesn't talk natively to a platform you need, you may be able to use a Webhook.
